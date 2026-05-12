@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia Writing Repetition PRO</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef3f8;
+padding:20px;
+color:#222;
+line-height:1.6;
+}
+h1,h2{
+text-align:center;
+color:#17324d;
+}
+.section{
+background:white;
+padding:20px;
+border-radius:20px;
+margin:25px auto;
+max-width:1100px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.exercise{
+background:#f5f8ff;
+padding:15px;
+border-radius:14px;
+margin:15px 0;
+}
+button{
+background:#17324d;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:10px;
+cursor:pointer;
+margin-top:8px;
+}
+button:hover{
+background:#29527a;
+}
+input, textarea{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:1px solid #bbb;
+margin-top:10px;
+}
+.feedback{
+font-weight:bold;
+margin-top:8px;
+}
+.translation{
+color:#555;
+font-style:italic;
+margin-top:10px;
+}
+.score{
+position:fixed;
+top:10px;
+right:10px;
+background:#17324d;
+color:white;
+padding:12px;
+border-radius:12px;
+font-size:18px;
+}
+.hidden{
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="score">⭐ Score: <span id="score">0</span></div>
+
+<h1>🧠 NATALIA WRITING REPETITION PRO</h1>
+<h2>4 Paragraphs — Total Automation Mode</h2>
+
+<script>
+let score=0;
+function checkAnswer(id,correct,feedback){
+let value=document.getElementById(id).value.trim().toLowerCase();
+let fb=document.getElementById(feedback);
+if(value===correct.toLowerCase()){
+fb.innerHTML='✅ Correct!';
+fb.style.color='green';
+score+=10;
+}else{
+fb.innerHTML='❌ Correct answer: '+correct;
+fb.style.color='red';
+}
+document.getElementById('score').innerText=score;
+}
+
+function toggle(id){
+let el=document.getElementById(id);
+el.classList.toggle('hidden');
+}
+</script>
+
+<div class="section">
+<h2>🕌 PARAGRAPH 1 — OPENING</h2>
+
+<p><b>The Alcázar of Seville is one of the most beautiful places in Spain. It is located in the centre of Seville and many tourists visit it every year.</b></p>
+<p class="translation">El Alcázar de Sevilla es uno de los lugares más bonitos de España. Está situado en el centro de Sevilla y muchos turistas lo visitan cada año.</p>
+
+<script>
+for(let i=1;i<=25;i++){
+document.write(`
+<div class="exercise">
+<b>Exercise ${i}</b><br><br>
+
+1️⃣ Complete the paragraph:<br><br>
+The Alcázar of Seville is one of the most <input id="a${i}"> places in Spain.
+<button onclick="checkAnswer('a${i}','beautiful','f${i}')">Check</button>
+<div class="feedback" id="f${i}"></div>
+
+<br><br>
+2️⃣ Translate:<br>
+Está situado en el centro de Sevilla.<br>
+<textarea placeholder="Write in English..."></textarea>
+
+<br><br>
+3️⃣ Memory mode:
+<button onclick="toggle('m${i}')">Show / Hide paragraph</button>
+<div id="m${i}" class="hidden">
+The Alcázar of Seville is one of the most beautiful places in Spain.
+</div>
+
+<div class="translation">
+El Alcázar de Sevilla es uno de los lugares más bonitos de España.
+</div>
+</div>
+`)
+}
+</script>
+</div>
+
+<div class="section">
+<h2>🏛️ PARAGRAPH 2 — HISTORY</h2>
+
+<p><b>The Alcázar was built many centuries ago by Muslim rulers and later modified by Christian kings. Visitors can see colourful walls, fountains, patios and beautiful gardens there.</b></p>
+<p class="translation">El Alcázar fue construido hace muchos siglos por gobernantes musulmanes y más tarde modificado por reyes cristianos. Los visitantes pueden ver paredes de colores, fuentes, patios y preciosos jardines allí.</p>
+
+<script>
+for(let i=26;i<=50;i++){
+document.write(`
+<div class="exercise">
+<b>Exercise ${i}</b><br><br>
+
+1️⃣ Complete:<br><br>
+The Alcázar was built many <input id="a${i}"> ago.
+<button onclick="checkAnswer('a${i}','centuries','f${i}')">Check</button>
+<div class="feedback" id="f${i}"></div>
+
+<br><br>
+2️⃣ Rewrite from memory:<br>
+<textarea placeholder="Write the full paragraph..."></textarea>
+
+<br><br>
+3️⃣ Translation:<br>
+Los visitantes pueden ver paredes de colores y jardines preciosos.<br>
+<textarea placeholder="Translate..."></textarea>
+
+<div class="translation">
+El Alcázar fue construido hace muchos siglos.
+</div>
+</div>
+`)
+}
+</script>
+</div>
+
+<div class="section">
+<h2>🎬 PARAGRAPH 3 — EXPERIENCE</h2>
+
+<p><b>Many films and TV series have been recorded there because the place looks magical and exotic. I visited the Alcázar with my family and I loved it very much.</b></p>
+<p class="translation">Muchas películas y series se han grabado allí porque el lugar parece mágico y exótico. Visité el Alcázar con mi familia y me encantó muchísimo.</p>
+
+<script>
+for(let i=51;i<=75;i++){
+document.write(`
+<div class="exercise">
+<b>Exercise ${i}</b><br><br>
+
+1️⃣ Complete:<br><br>
+The place looks magical and <input id="a${i}">.
+<button onclick="checkAnswer('a${i}','exotic','f${i}')">Check</button>
+<div class="feedback" id="f${i}"></div>
+
+<br><br>
+2️⃣ Write from memory:<br>
+<textarea placeholder="Write the paragraph..."></textarea>
+
+<br><br>
+3️⃣ Correct the mistake:<br>
+I visited the Alcázar with my familly and I love it very much.
+<textarea placeholder="Correct the sentence..."></textarea>
+
+<div class="translation">
+El lugar parece mágico y exótico.
+</div>
+</div>
+`)
+}
+</script>
+</div>
+
+<div class="section">
+<h2>💭 PARAGRAPH 4 — OPINION</h2>
+
+<p><b>In my opinion, the Alcázar is one of the most special places in Spain and I would recommend visiting it.</b></p>
+<p class="translation">En mi opinión, el Alcázar es uno de los lugares más especiales de España y recomendaría visitarlo.</p>
+
+<script>
+for(let i=76;i<=100;i++){
+document.write(`
+<div class="exercise">
+<b>Exercise ${i}</b><br><br>
+
+1️⃣ Complete:<br><br>
+I would recommend <input id="a${i}"> it.
+<button onclick="checkAnswer('a${i}','visiting','f${i}')">Check</button>
+<div class="feedback" id="f${i}"></div>
+
+<br><br>
+2️⃣ Translate:<br>
+En mi opinión, el Alcázar es uno de los lugares más especiales de España.
+<textarea placeholder="Translate..."></textarea>
+
+<br><br>
+3️⃣ Memory reconstruction:
+<textarea placeholder="Write the paragraph from memory..."></textarea>
+
+<div class="translation">
+Recomendaría visitarlo.
+</div>
+</div>
+`)
+}
+</script>
+</div>
+
+<div class="section">
+<h2>🏆 FINAL BOSS — FULL WRITING</h2>
+
+<div class="exercise">
+<b>Write the 4 paragraphs from memory</b>
+<textarea style="height:250px"></textarea>
+<button onclick="alert('🏆 Amazing Natalia! You are ready for the exam!')">Finish Writing</button>
+</div>
+</div>
+
+</body>
+</html>
